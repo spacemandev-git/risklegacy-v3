@@ -1,0 +1,31 @@
+{
+  "name": "@risklegacy/client-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI client for Risk Legacy with RAG-based emotional decision making",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "bun run dist/index.js",
+    "start:dev": "bun --watch src/index.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "simulate": "bun run src/harness/runner.ts"
+  },
+  "dependencies": {
+    "@risklegacy/shared": "workspace:*",
+    "ws": "^8.18.0",
+    "chromadb": "^1.8.1",
+    "@anthropic-ai/sdk": "^0.25.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/ws": "^8.5.10",
+    "typescript": "^5.6.0"
+  }
+}

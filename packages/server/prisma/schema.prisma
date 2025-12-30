@@ -1,0 +1,304 @@
+// Risk Legacy - Prisma Schema
+// =============================================================================
+// Database schema for Risk Legacy game server
+// Supports: authentication, campaigns, games, lobbies, and AI RAG move logging
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// User Model
+// =============================================================================
+
+/// User account for authentication and game participation
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Gameplay statistics
+  gamesPlayed              Int @default(0) @map("games_played")
+  gamesWon                 Int @default(0) @map("games_won")
+  totalTroopsDeployed      Int @default(0) @map("total_troops_deployed")
+  totalTerritoriesConquered Int @default(0) @map("total_territories_conquered")
+  totalPlayersEliminated   Int @default(0) @map("total_players_eliminated")
+
+  // Relations
+  hostedLobbies  Lobby[]         @relation("LobbyHost")
+  lobbyPlayers   LobbyPlayer[]
+  gamePlayers    GamePlayer[]
+  gameMoves      GameMove[]
+  boardSignatures BoardSignature[]
+  chatMessages   ChatMessage[]
+
+  @@map("users")
+}
+
+// =============================================================================
+// Campaign Model
+// =============================================================================
+
+/// A Risk Legacy campaign tracking persistent game state across multiple games
+model Campaign {
+  id           String   @id @default(uuid())
+  name         String
+  boardVersion String   @default("original") @map("board_version") // 'original' | 'advanced'
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Campaign progression
+  gamesPlayed Int @default(0) @map("games_played")
+
+  // Unlocked content packs (array of pack IDs)
+  unlockedPacks String[] @default([]) @map("unlocked_packs")
+
+  // Board modifications as structured JSON
+  // Stores: cities, scars, continent names, bonus changes, resources, destroyed cards
+  modifications Json @default("[]")
+
+  // Faction states for this campaign (chosen powers, earned powers)
+  factionStates Json @default("[]") @map("faction_states")
+
+  // Relations
+  games      Game[]
+  lobbies    Lobby[]
+  boardSignatures BoardSignature[]
+
+  @@map("campaigns")
+}
+
+/// Board signature tracking - players who have signed the board (winners)
+model BoardSignature {
+  id         String   @id @default(uuid())
+  campaignId String   @map("campaign_id")
+  userId     String   @map("user_id")
+  signCount  Int      @default(1) @map("sign_count")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, userId])
+  @@map("board_signatures")
+}
+
+// =============================================================================
+// Game Model
+// =============================================================================
+
+/// A single game within a campaign
+model Game {
+  id         String     @id @default(uuid())
+  campaignId String     @map("campaign_id")
+  status     GameStatus @default(WAITING)
+  createdAt  DateTime   @default(now()) @map("created_at")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+  startedAt  DateTime?  @map("started_at")
+  endedAt    DateTime?  @map("ended_at")
+
+  // Game number within campaign (1-indexed)
+  gameNumber Int @default(1) @map("game_number")
+
+  // Winner information
+  winnerId String? @map("winner_id")
+
+  // Complete game state as JSON
+  // Stores the full GameState type from shared package
+  currentState Json @default("{}") @map("current_state")
+
+  // Initial board state (snapshot at game start for replay)
+  initialState Json @default("{}") @map("initial_state")
+
+  // Relations
+  campaign Campaign     @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  players  GamePlayer[]
+  moves    GameMove[]
+  lobby    Lobby?
+
+  @@index([campaignId])
+  @@index([status])
+  @@map("games")
+}
+
+/// Game status enum
+enum GameStatus {
+  WAITING      // In lobby, waiting to start
+  SETUP        // Game initialization
+  FACTION_SELECT
+  STARTING_POSITION
+  PLAYING      // Main game in progress
+  GAME_OVER    // Victory achieved
+  POST_GAME    // Legacy actions being performed
+  COMPLETED    // Fully completed with legacy actions done
+  ABANDONED    // Game was abandoned
+
+  @@map("game_status")
+}
+
+/// Player participation in a game
+model GamePlayer {
+  id       String @id @default(uuid())
+  gameId   String @map("game_id")
+  userId   String @map("user_id")
+  
+  // Player configuration for this game
+  factionId String  @map("faction_id")
+  color     String
+  turnOrder Int     @map("turn_order")
+
+  // Game outcome for this player
+  isWinner     Boolean @default(false) @map("is_winner")
+  isEliminated Boolean @default(false) @map("is_eliminated")
+  finalStars   Int     @default(0) @map("final_stars")
+
+  // Join/leave timestamps
+  joinedAt DateTime  @default(now()) @map("joined_at")
+  leftAt   DateTime? @map("left_at")
+
+  // Relations
+  game  Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user  User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, userId])
+  @@index([gameId])
+  @@index([userId])
+  @@map("game_players")
+}
+
+// =============================================================================
+// Game Move Model (for AI RAG)
+// =============================================================================
+
+/// Historical record of every move for AI learning and replay
+model GameMove {
+  id         String   @id @default(uuid())
+  gameId     String   @map("game_id")
+  playerId   String   @map("player_id")
+  moveNumber Int      @map("move_number")
+  turnNumber Int      @map("turn_number")
+  timestamp  DateTime @default(now())
+
+  // Action details
+  actionType String @map("action_type")
+  actionData Json   @default("{}") @map("action_data")
+
+  // Target information for interactions (attacks, etc.)
+  targetPlayerId   String? @map("target_player_id")
+  targetTerritory  String? @map("target_territory")
+
+  // Outcome
+  success Boolean @default(true)
+  outcome String?
+
+  // Rich context for AI RAG
+  // Stores MoveContext type: stars, territories, troops, etc.
+  context Json @default("{}") @map("context")
+
+  // Board state snapshots for detailed replay
+  boardStateBefore Json? @map("board_state_before")
+  boardStateAfter  Json? @map("board_state_after")
+
+  // Relations
+  game   Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  player User @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, moveNumber])
+  @@index([playerId])
+  @@index([targetPlayerId])
+  @@index([actionType])
+  @@index([timestamp])
+  @@map("game_moves")
+}
+
+// =============================================================================
+// Lobby Model
+// =============================================================================
+
+/// Game lobby for matchmaking and pre-game setup
+model Lobby {
+  id         String      @id @default(uuid())
+  hostId     String      @map("host_id")
+  campaignId String      @map("campaign_id")
+  gameId     String?     @unique @map("game_id")
+  status     LobbyStatus @default(WAITING)
+  createdAt  DateTime    @default(now()) @map("created_at")
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+
+  // Lobby settings as JSON
+  // Stores LobbySettings type: maxPlayers, allowSpectators, turnTimeLimit, etc.
+  settings Json @default("{}")
+
+  // Optional password for private lobbies
+  passwordHash String? @map("password_hash")
+
+  // Relations
+  host     User          @relation("LobbyHost", fields: [hostId], references: [id], onDelete: Cascade)
+  campaign Campaign      @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  game     Game?         @relation(fields: [gameId], references: [id], onDelete: SetNull)
+  players  LobbyPlayer[]
+  chat     ChatMessage[]
+
+  @@index([status])
+  @@index([hostId])
+  @@index([campaignId])
+  @@map("lobbies")
+}
+
+/// Lobby status enum
+enum LobbyStatus {
+  WAITING    // Waiting for players
+  STARTING   // Game about to start
+  IN_GAME    // Game in progress
+  CLOSED     // Lobby closed
+
+  @@map("lobby_status")
+}
+
+/// Player in a lobby (before game starts)
+model LobbyPlayer {
+  id          String   @id @default(uuid())
+  lobbyId     String   @map("lobby_id")
+  userId      String   @map("user_id")
+  isReady     Boolean  @default(false) @map("is_ready")
+  isSpectator Boolean  @default(false) @map("is_spectator")
+  joinedAt    DateTime @default(now()) @map("joined_at")
+
+  // Relations
+  lobby Lobby @relation(fields: [lobbyId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([lobbyId, userId])
+  @@index([lobbyId])
+  @@index([userId])
+  @@map("lobby_players")
+}
+
+/// Chat message in a lobby
+model ChatMessage {
+  id        String   @id @default(uuid())
+  lobbyId   String   @map("lobby_id")
+  userId    String?  @map("user_id")
+  message   String
+  isSystem  Boolean  @default(false) @map("is_system")
+  timestamp DateTime @default(now())
+
+  // Relations
+  lobby Lobby @relation(fields: [lobbyId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([lobbyId, timestamp])
+  @@map("chat_messages")
+}
