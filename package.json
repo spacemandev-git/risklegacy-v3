@@ -27,5 +27,6 @@
   "engines": {
     "node": ">=20.0.0"
   },
-  "packageManager": "bun@1.1.38"
+  "packageManager": "bun@1.1.38",
+  "dependencies": {}
 }

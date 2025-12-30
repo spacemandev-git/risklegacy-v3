@@ -18,8 +18,9 @@
     "db:studio": "bunx prisma studio"
   },
   "dependencies": {
+    "@prisma/client": "^6.1.0",
     "@risklegacy/shared": "workspace:*",
-    "@prisma/client": "^6.1.0"
+    "dotenv": "17.2.3"
   },
   "devDependencies": {
     "@types/bun": "^1.1.14",

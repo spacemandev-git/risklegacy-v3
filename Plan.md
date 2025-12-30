@@ -199,7 +199,7 @@ getFaction(factionId: string): Faction
 
 **Goal**: Build the game server with authentication, lobby management, game state management, and WebSocket communication.
 
-### Module 1.1: Prisma Schema + Database [ ]
+### Module 1.1: Prisma Schema + Database [x]
 
 **Context Needed**: Module 0.2 complete, Module 0.3 types for reference
 
@@ -257,7 +257,7 @@ model Lobby {
 
 ---
 
-### Module 1.2: Authentication System [ ]
+### Module 1.2: Authentication System [x]
 
 **Context Needed**: Module 1.1 complete
 
@@ -286,7 +286,7 @@ verifyToken(token: string): TokenPayload | null
 
 ---
 
-### Module 1.3: WebSocket Server Foundation [ ]
+### Module 1.3: WebSocket Server Foundation [x]
 
 **Context Needed**: Module 1.2 complete, Module 0.3 message types
 
@@ -324,7 +324,7 @@ class MessageRouter {
 
 ---
 
-### Module 1.4: Lobby System [ ]
+### Module 1.4: Lobby System [x]
 
 **Context Needed**: Module 1.3 complete
 
@@ -357,7 +357,7 @@ CHAT_MESSAGE, GAME_STARTING
 
 ---
 
-### Module 1.5: Campaign Management [ ]
+### Module 1.5: Campaign Management [x]
 
 **Context Needed**: Module 1.1 complete
 
@@ -385,7 +385,7 @@ applyBoardModification(campaign, modification): void
 
 ---
 
-### Module 1.6: Game State Machine [ ]
+### Module 1.6: Game State Machine [x]
 
 **Context Needed**: Module 0.4 game logic, Module 1.3 WebSocket
 
@@ -423,7 +423,7 @@ getStateForSpectator(gameState): SpectatorView
 
 ---
 
-### Module 1.7: Combat System [ ]
+### Module 1.7: Combat System [x]
 
 **Context Needed**: Module 1.6 complete, Module 0.4 combat logic
 
@@ -452,7 +452,7 @@ SELECT_DICE → (server rolls) → DICE_ROLLED (to all)
 
 ---
 
-### Module 1.8: Post-Game Legacy System [ ]
+### Module 1.8: Post-Game Legacy System [x]
 
 **Context Needed**: Module 1.6, Module 1.5 complete
 
@@ -484,7 +484,7 @@ SELECT_DICE → (server rolls) → DICE_ROLLED (to all)
 
 ---
 
-### Module 1.9: Move Logging for AI RAG [ ]
+### Module 1.9: Move Logging for AI RAG [x]
 
 **Context Needed**: Module 1.6 complete
 
@@ -521,7 +521,7 @@ interface MoveLog {
 
 ---
 
-### Module 1.10: Server Integration Tests [ ]
+### Module 1.10: Server Integration Tests [x]
 
 **Context Needed**: All server modules complete
 
@@ -548,7 +548,7 @@ interface MoveLog {
 
 **Goal**: Build the web client with Svelte 5, SvelteKit, and PixiJS for the game board.
 
-### Module 2.1: SvelteKit Project Setup [ ]
+### Module 2.1: SvelteKit Project Setup [x]
 
 **Context Needed**: Module 0.1 monorepo setup
 
@@ -570,7 +570,7 @@ interface MoveLog {
 
 ---
 
-### Module 2.2: WebSocket Client [ ]
+### Module 2.2: WebSocket Client [x]
 
 **Context Needed**: Module 2.1 complete, Module 0.3 message types
 
@@ -600,7 +600,7 @@ interface WSStore {
 
 ---
 
-### Module 2.3: Authentication UI [ ]
+### Module 2.3: Authentication UI [x]
 
 **Context Needed**: Module 2.2 complete
 
@@ -622,7 +622,7 @@ interface WSStore {
 
 ---
 
-### Module 2.4: Lobby UI [ ]
+### Module 2.4: Lobby UI [x]
 
 **Context Needed**: Module 2.3 complete
 
@@ -646,7 +646,7 @@ interface WSStore {
 
 ---
 
-### Module 2.5: PixiJS Integration [ ]
+### Module 2.5: PixiJS Integration [x]
 
 **Context Needed**: Module 2.1 complete
 
@@ -674,7 +674,7 @@ interface WSStore {
 
 ---
 
-### Module 2.6: Game Board Renderer [ ]
+### Module 2.6: Game Board Renderer [x]
 
 **Context Needed**: Module 2.5 complete, board topology from assets
 
@@ -703,7 +703,7 @@ interface WSStore {
 
 ---
 
-### Module 2.7: Game UI Components [ ]
+### Module 2.7: Game UI Components [x]
 
 **Context Needed**: Module 2.6 complete
 
@@ -726,7 +726,7 @@ interface WSStore {
 
 ---
 
-### Module 2.8: Combat UI [ ]
+### Module 2.8: Combat UI [x]
 
 **Context Needed**: Module 2.7 complete
 
@@ -748,7 +748,7 @@ interface WSStore {
 
 ---
 
-### Module 2.9: Game State Sync [ ]
+### Module 2.9: Game State Sync [x]
 
 **Context Needed**: Module 2.2, 2.6, 2.7 complete
 
@@ -780,7 +780,7 @@ interface GameStore {
 
 ---
 
-### Module 2.10: Post-Game Legacy UI [ ]
+### Module 2.10: Post-Game Legacy UI [x]
 
 **Context Needed**: Module 2.9 complete
 
@@ -801,7 +801,7 @@ interface GameStore {
 
 ---
 
-### Module 2.11: Campaign Management UI [ ]
+### Module 2.11: Campaign Management UI [x]
 
 **Context Needed**: Module 2.3 complete
 
@@ -823,7 +823,7 @@ interface GameStore {
 
 ---
 
-### Module 2.12: Polish & Mobile Optimization [ ]
+### Module 2.12: Polish & Mobile Optimization [x]
 
 **Context Needed**: All 2.x modules complete
 
@@ -850,7 +850,7 @@ interface GameStore {
 
 > **Note**: This phase is designed for future implementation. Modules are outlined but may need refinement based on AI capabilities available at implementation time.
 
-### Module 3.1: Headless Client Setup [ ]
+### Module 3.1: Headless Client Setup [x]
 
 **Context Needed**: Server complete (Phase 1)
 
@@ -871,7 +871,7 @@ interface GameStore {
 
 ---
 
-### Module 3.2: RAG System Setup [ ]
+### Module 3.2: RAG System Setup [x]
 
 **Context Needed**: Module 3.1 complete, Module 1.9 (move logging)
 
@@ -895,7 +895,7 @@ interface GameStore {
 
 ---
 
-### Module 3.3: AI Decision Engine [ ]
+### Module 3.3: AI Decision Engine [x]
 
 **Context Needed**: Module 3.2 complete
 
@@ -921,7 +921,7 @@ GameState → Analyze → Query RAG → Apply Personality → Generate Actions �
 
 ---
 
-### Module 3.4: AI Harness & Testing [ ]
+### Module 3.4: AI Harness & Testing [x]
 
 **Context Needed**: Module 3.3 complete
 
@@ -1045,36 +1045,36 @@ type ServerMessage =
 - [x] 0.5: Asset Loader Utilities
 
 ### Phase 1: Server Package
-- [ ] 1.1: Prisma Schema + Database
-- [ ] 1.2: Authentication System
-- [ ] 1.3: WebSocket Server Foundation
-- [ ] 1.4: Lobby System
-- [ ] 1.5: Campaign Management
-- [ ] 1.6: Game State Machine
-- [ ] 1.7: Combat System
-- [ ] 1.8: Post-Game Legacy System
-- [ ] 1.9: Move Logging for AI RAG
-- [ ] 1.10: Server Integration Tests
+- [x] 1.1: Prisma Schema + Database
+- [x] 1.2: Authentication System
+- [x] 1.3: WebSocket Server Foundation
+- [x] 1.4: Lobby System
+- [x] 1.5: Campaign Management
+- [x] 1.6: Game State Machine
+- [x] 1.7: Combat System
+- [x] 1.8: Post-Game Legacy System
+- [x] 1.9: Move Logging for AI RAG
+- [x] 1.10: Server Integration Tests
 
 ### Phase 2: Client-Web Package
-- [ ] 2.1: SvelteKit Project Setup
-- [ ] 2.2: WebSocket Client
-- [ ] 2.3: Authentication UI
-- [ ] 2.4: Lobby UI
-- [ ] 2.5: PixiJS Integration
-- [ ] 2.6: Game Board Renderer
-- [ ] 2.7: Game UI Components
-- [ ] 2.8: Combat UI
-- [ ] 2.9: Game State Sync
-- [ ] 2.10: Post-Game Legacy UI
-- [ ] 2.11: Campaign Management UI
-- [ ] 2.12: Polish & Mobile Optimization
+- [x] 2.1: SvelteKit Project Setup
+- [x] 2.2: WebSocket Client
+- [x] 2.3: Authentication UI
+- [x] 2.4: Lobby UI
+- [x] 2.5: PixiJS Integration
+- [x] 2.6: Game Board Renderer
+- [x] 2.7: Game UI Components
+- [x] 2.8: Combat UI
+- [x] 2.9: Game State Sync
+- [x] 2.10: Post-Game Legacy UI
+- [x] 2.11: Campaign Management UI
+- [x] 2.12: Polish & Mobile Optimization
 
 ### Phase 3: Client-AI Package
-- [ ] 3.1: Headless Client Setup
-- [ ] 3.2: RAG System Setup
-- [ ] 3.3: AI Decision Engine
-- [ ] 3.4: AI Harness & Testing
+- [x] 3.1: Headless Client Setup
+- [x] 3.2: RAG System Setup
+- [x] 3.3: AI Decision Engine
+- [x] 3.4: AI Harness & Testing
 
 ---
 

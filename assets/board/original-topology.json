@@ -16,7 +16,7 @@
         "north-america-northwest-territory",
         "north-america-alberta",
         "north-america-ontario",
-        "north-america-quebec",
+        "north-america-eastern-canada",
         "north-america-greenland",
         "north-america-western-united-states",
         "north-america-eastern-united-states",
@@ -59,7 +59,7 @@
         "africa-north-africa",
         "africa-egypt",
         "africa-east-africa",
-        "africa-congo",
+        "africa-central-africa",
         "africa-south-africa",
         "africa-madagascar"
       ]
@@ -80,7 +80,7 @@
         "asia-afghanistan",
         "asia-middle-east",
         "asia-india",
-        "asia-siam",
+        "asia-southeast-asia",
         "asia-japan"
       ]
     },
@@ -137,15 +137,15 @@
       "adjacentTo": [
         "north-america-northwest-territory",
         "north-america-alberta",
-        "north-america-quebec",
+        "north-america-eastern-canada",
         "north-america-greenland",
         "north-america-western-united-states",
         "north-america-eastern-united-states"
       ]
     },
     {
-      "id": "north-america-quebec",
-      "name": "Quebec",
+      "id": "north-america-eastern-canada",
+      "name": "eastern-canada",
       "continent": "north-america",
       "adjacentTo": [
         "north-america-ontario",
@@ -160,7 +160,7 @@
       "adjacentTo": [
         "north-america-northwest-territory",
         "north-america-ontario",
-        "north-america-quebec",
+        "north-america-eastern-canada",
         "europe-iceland"
       ]
     },
@@ -181,7 +181,7 @@
       "continent": "north-america",
       "adjacentTo": [
         "north-america-ontario",
-        "north-america-quebec",
+        "north-america-eastern-canada",
         "north-america-western-united-states",
         "north-america-central-america"
       ]
@@ -231,10 +231,7 @@
       "id": "south-america-argentina",
       "name": "Argentina",
       "continent": "south-america",
-      "adjacentTo": [
-        "south-america-peru",
-        "south-america-brazil"
-      ]
+      "adjacentTo": ["south-america-peru", "south-america-brazil"]
     },
     {
       "id": "europe-iceland",
@@ -327,7 +324,7 @@
         "europe-southern-europe",
         "africa-egypt",
         "africa-east-africa",
-        "africa-congo"
+        "africa-central-africa"
       ]
     },
     {
@@ -348,15 +345,15 @@
       "adjacentTo": [
         "africa-north-africa",
         "africa-egypt",
-        "africa-congo",
+        "africa-central-africa",
         "africa-south-africa",
         "africa-madagascar",
         "asia-middle-east"
       ]
     },
     {
-      "id": "africa-congo",
-      "name": "Congo",
+      "id": "africa-central-africa",
+      "name": "central-africa",
       "continent": "africa",
       "adjacentTo": [
         "africa-north-africa",
@@ -369,7 +366,7 @@
       "name": "South Africa",
       "continent": "africa",
       "adjacentTo": [
-        "africa-congo",
+        "africa-central-africa",
         "africa-east-africa",
         "africa-madagascar"
       ]
@@ -378,10 +375,7 @@
       "id": "africa-madagascar",
       "name": "Madagascar",
       "continent": "africa",
-      "adjacentTo": [
-        "africa-east-africa",
-        "africa-south-africa"
-      ]
+      "adjacentTo": ["africa-east-africa", "africa-south-africa"]
     },
     {
       "id": "asia-ural",
@@ -410,11 +404,7 @@
       "id": "asia-yakutsk",
       "name": "Yakutsk",
       "continent": "asia",
-      "adjacentTo": [
-        "asia-siberia",
-        "asia-irkutsk",
-        "asia-kamchatka"
-      ]
+      "adjacentTo": ["asia-siberia", "asia-irkutsk", "asia-kamchatka"]
     },
     {
       "id": "asia-kamchatka",
@@ -461,7 +451,7 @@
         "asia-mongolia",
         "asia-afghanistan",
         "asia-india",
-        "asia-siam"
+        "asia-southeast-asia"
       ]
     },
     {
@@ -497,34 +487,27 @@
         "asia-afghanistan",
         "asia-china",
         "asia-middle-east",
-        "asia-siam"
+        "asia-southeast-asia"
       ]
     },
     {
-      "id": "asia-siam",
-      "name": "Siam",
+      "id": "asia-southeast-asia",
+      "name": "southeast-asia",
       "continent": "asia",
-      "adjacentTo": [
-        "asia-china",
-        "asia-india",
-        "australia-indonesia"
-      ]
+      "adjacentTo": ["asia-china", "asia-india", "australia-indonesia"]
     },
     {
       "id": "asia-japan",
       "name": "Japan",
       "continent": "asia",
-      "adjacentTo": [
-        "asia-kamchatka",
-        "asia-mongolia"
-      ]
+      "adjacentTo": ["asia-kamchatka", "asia-mongolia"]
     },
     {
       "id": "australia-indonesia",
       "name": "Indonesia",
       "continent": "australia",
       "adjacentTo": [
-        "asia-siam",
+        "asia-southeast-asia",
         "australia-new-guinea",
         "australia-western-australia"
       ]
@@ -553,10 +536,7 @@
       "id": "australia-eastern-australia",
       "name": "Eastern Australia",
       "continent": "australia",
-      "adjacentTo": [
-        "australia-new-guinea",
-        "australia-western-australia"
-      ]
+      "adjacentTo": ["australia-new-guinea", "australia-western-australia"]
     }
   ]
 }
